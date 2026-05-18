@@ -1,0 +1,528 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>포트폴리오 | Portfolio</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+      line-height: 1.6;
+      color: #333;
+      background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+      min-height: 100vh;
+    }
+
+    /* Navigation */
+    nav {
+      position: fixed;
+      top: 0;
+      width: 100%;
+      background: rgba(26, 26, 46, 0.9);
+      backdrop-filter: blur(10px);
+      z-index: 1000;
+      border-bottom: 1px solid rgba(139, 92, 246, 0.2);
+    }
+
+    .nav-container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 1rem 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .nav-logo {
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: white;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 2rem;
+    }
+
+    .nav-links a {
+      color: #9ca3af;
+      text-decoration: none;
+      transition: color 0.3s;
+    }
+
+    .nav-links a:hover {
+      color: white;
+    }
+
+    /* Hero Section */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 2rem;
+      color: white;
+    }
+
+    .hero h1 {
+      font-size: 4rem;
+      margin-bottom: 1rem;
+      font-weight: 700;
+    }
+
+    .hero h2 {
+      font-size: 2rem;
+      color: #a78bfa;
+      margin-bottom: 1.5rem;
+    }
+
+    .hero p {
+      font-size: 1.2rem;
+      color: #9ca3af;
+      max-width: 600px;
+      margin-bottom: 2rem;
+    }
+
+    .hero-buttons {
+      display: flex;
+      gap: 1rem;
+    }
+
+    .btn {
+      padding: 1rem 2rem;
+      border-radius: 50px;
+      font-weight: 600;
+      text-decoration: none;
+      transition: transform 0.3s, box-shadow 0.3s;
+      cursor: pointer;
+      border: none;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #8b5cf6 0%, #ec4899 100%);
+      color: white;
+    }
+
+    .btn-secondary {
+      background: transparent;
+      color: #a78bfa;
+      border: 2px solid #8b5cf6;
+    }
+
+    .btn:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 10px 30px rgba(139, 92, 246, 0.3);
+    }
+
+    /* Section Styles */
+    section {
+      padding: 3rem 2rem;
+    }
+
+    .section-title {
+      text-align: center;
+      font-size: 2.5rem;
+      color: white;
+      margin-bottom: 3rem;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    /* About Section */
+    .about-content {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2rem;
+    }
+
+    .about-card {
+      background: rgba(255, 255, 255, 0.05);
+      backdrop-filter: blur(10px);
+      border-radius: 1rem;
+      padding: 2rem;
+      border: 1px solid rgba(139, 92, 246, 0.2);
+    }
+
+    .about-card p {
+      color: #d1d5db;
+      font-size: 1.1rem;
+      line-height: 1.8;
+    }
+
+    .contact-card {
+      background: rgba(255, 255, 255, 0.05);
+      backdrop-filter: blur(10px);
+      border-radius: 1rem;
+      padding: 2rem;
+      border: 1px solid rgba(139, 92, 246, 0.2);
+      text-align: center;
+    }
+
+    .contact-title {
+      color: white;
+      font-size: 1.5rem;
+      font-weight: 600;
+      margin-bottom: 1rem;
+    }
+
+    .contact-card .contact-desc {
+      color: #d1d5db;
+      font-size: 1rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .contact-card .contact-links {
+      display: flex;
+      justify-content: center;
+      gap: 1rem;
+    }
+
+    /* Skills Section */
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .skill-card {
+      background: rgba(255, 255, 255, 0.05);
+      backdrop-filter: blur(10px);
+      border-radius: 1rem;
+      padding: 1.5rem;
+      border: 1px solid rgba(139, 92, 246, 0.2);
+      transition: border-color 0.3s;
+    }
+
+    .skill-card:hover {
+      border-color: rgba(139, 92, 246, 0.5);
+    }
+
+    .skill-icon {
+      font-size: 2.5rem;
+      margin-bottom: 1rem;
+    }
+
+    .skill-name {
+      font-size: 1.25rem;
+      color: white;
+      margin-bottom: 0.5rem;
+      font-weight: 600;
+    }
+
+    .skill-bar {
+      width: 100%;
+      height: 8px;
+      background: rgba(255, 255, 255, 0.1);
+      border-radius: 4px;
+      overflow: hidden;
+    }
+
+    .skill-progress {
+      height: 100%;
+      background: linear-gradient(90deg, #8b5cf6, #ec4899);
+      border-radius: 4px;
+    }
+
+    .skill-level {
+      color: #9ca3af;
+      font-size: 0.875rem;
+      margin-top: 0.5rem;
+    }
+
+    /* Projects Section */
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 2rem;
+    }
+
+    .project-card {
+      background: rgba(255, 255, 255, 0.05);
+      backdrop-filter: blur(10px);
+      border-radius: 1rem;
+      overflow: hidden;
+      border: 1px solid rgba(139, 92, 246, 0.2);
+      transition: transform 0.3s, border-color 0.3s;
+    }
+
+    .project-card:hover {
+      transform: translateY(-5px);
+      border-color: rgba(139, 92, 246, 0.5);
+    }
+
+    .project-image {
+      height: 200px;
+      background: linear-gradient(135deg, #8b5cf6 0%, #ec4899 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 4rem;
+    }
+
+    .project-info {
+      padding: 1.5rem;
+    }
+
+    .project-title {
+      font-size: 1.5rem;
+      color: white;
+      margin-bottom: 0.5rem;
+      font-weight: 600;
+    }
+Lks;
+    tech-tag {
+      background: r
+      paddin 0.25rem 0.75rem;
+      border-radius: 20px;
+      font-size: 0.875rem;
+    }
+5
+    .project-l5nk {
+      color: #a78bfa;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      transition: color 0.3s;
+    }
+
+    .project-link:hover {
+      color: white;
+    }
+
+    /* Contact Section */
+    .contact-links {
+  display: flex;
+  justify-content: center;
+  gap: 1rem;
+}
+
+.contact-link {
+  width: 40px;
+  height: 40px;
+  background: rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(10px);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.2rem;
+  text-decoration: none;
+  border: 1px solid rgba(139, 92, 246, 0.2);
+  transition: border-color 0.3s;
+}
+
+.contact-link:hover {
+  border-color: rgba(139, 92, 246, 0.5);
+}
+
+    /* Footer */
+    footer {
+      text-align: center;
+      padding: 2rem;
+      border-top: 1px solid rgba(139, 92, 246, 0.2);
+      color: #6b7280;
+    }
+ Responsive */
+
+      .about-content {
+        grid-template-columns: 1fr;
+      }
+    @media (max-width: 768px) {
+      .hero h1 {
+        font-size: 2.5rem;
+      }
+
+      .hero h2 {
+        font-size: 1.5rem;
+      }
+
+      .nav-links {
+        gap: 1rem;
+      }
+
+      .section-title {
+        font-size: 2rem;
+      }
+
+      .hero-buttons {
+        flex-direction: column;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Navigation -->
+  <nav>
+    <div class="nav-container">
+      <span class="nav-logo">Portfolio</span>
+      <div class="nav-links">
+        <a href="#about">About</a>
+        <a href="#skills">Skills</a>
+        <a href="#projects">Projects</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <section class="hero"></section>
+    <div>
+      <h1>안녕하세요!</h1>
+      <h2>프론트엔드 개발자 & UI/UX 디자이너</h2>
+      <p>사용자 경험을 최우선으로 생각하는 개발자입니다. 현대적이고 직관적인 웹 애플리케이션을 만드는 것을 좋아합니다.</p>
+      <div class="hero-buttons">
+        <a href="#about" class="btn btn-primary">소개 보기</a>
+        <a href="#projects" class="btn btn-secondary">프로젝트 보기</a>
+      </div>
+    </div>
+
+  <!-- About Section -->
+  <section id="about">
+    <div class="container">
+      <h2 class="section-title">About Me</h2>
+      <div class="about-content">
+        <div class="about-card">
+          <p>저는 웹 개발과 UI/UX 디자인에 열정을 가진 개발자입니다. 최신 기술을 활용하여 사용자 친화적이고 성능이 뛰어난 웹 애플리케이션을 개발합니다.</p>
+          <br>
+          <p>지속적인 학습과 성장을 중요하게 생각하며, 새로운 기술과 도구를 탐구하는 것을 즐깁니다. 팀 프로젝트에서 협업하며, 코드 품질과 사용자 경험을 동시에 고려하는 개발을 지향합니다.</p>
+        </div>
+        <div class="contact-card">
+          <h3 class="contact-title">Contact</h3>
+          <p class="contact-desc">프로젝트 협업이나 질문이 있으시면 언제든지 연락해주세요!</p>
+          <div class="contact-links">
+            <a href="mailto:example@email.com" class="contact-link">📧</a>
+            <a href="https://github.com" target="_blank" class="contact-link">🐙</a>
+            <a href="https://linkedin.com" target="_blank" class="contact-link">💼</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Skills Section -->
+  <section id="skills">
+    <div class="container">
+      <h2 class="section-title">Skills</h2>
+      <div class="skills-grid">
+        <div class="skill-card">
+          <div class="skill-icon">⚛️</div>
+          <div class="skill-name">React</div>
+          <div class="skill-bar">
+            <div class="skill-progress" style="width: 90%"></div>
+          </div>
+          <div class="skill-level">90%</div>
+        </div>
+        <div class="skill-card">
+          <div class="skill-icon">🎨</div>
+          <div class="skill-name">UI/UX Design</div>
+          <div class="skill-bar">
+            <div class="skill-progress" style="width: 85%"></div>
+          </div>
+          <div class="skill-level">85%</div>
+        </div>
+        <div class="skill-card">
+          <div class="skill-icon">�️</div>
+          <div class="skill-name">Node.js</div>
+          <div class="skill-bar">
+            <div class="skill-progress" style="width: 80%"></div>
+          </div>
+          <div class="skill-level">80%</div>
+        </div>
+        <div class="skill-card">
+          <div class="skill-icon">🗄️</div>
+          <div class="skill-name">Database</div>
+          <div class="skill-bar">
+            <div class="skill-progress" style="width: 75%"></div>
+          </div>
+          <div class="skill-level">75%</div>
+        </div>
+        <div class="skill-card">
+          <div class="skill-icon">📱</div>
+          <div class="skill-name">Mobile Dev</div>
+          <div class="skill-bar">
+            <div class="skill-progress" style="width: 70%"></div>
+          </div>
+          <div class="skill-level">70%</div>
+        </div>
+        <div class="skill-card">
+          <div class="skill-icon">🌐</div>
+          <div class="skill-name">Web Dev</div>
+          <div class="skill-bar">
+            <div class="skill-progress" style="width: 95%"></div>
+          </div>
+          <div class="skill-level">95%</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Projects Section -->
+  <section id="projects">
+    <div class="container">
+              <a href="#" class="project-link">자세히 보기 →</a>
+          </div>
+        </div>
+        <div class="project-card">
+          <div class="project-image">✅</div>
+          <div class="project-info">
+            <h3 class="project-title">Task Management App</h3>
+            <p class="project-desc">실시간 업데이트 및 팀 기능이 있는 협업 작업 관리 도구</p>
+            <div class="project-tech">
+              <span class="tech-tag">React</span>
+              <span class="tech-tag">Firebase</span>
+              <span class="tech-tag">Tailwind</span>
+            </div>
+            <a href="#" class="project-link">자세히 보기 →</a>
+          </div>
+        </div>
+        <div class="project-card">
+          <div class="project-image">👤</div>
+          <div class="project-info">
+            <h3 class="project-title">Portfolio Website</h3>
+            <p class="project-desc">부드러운 애니메이션이 적용된 현대적 반응형 포트폴리오 템플릿</p>
+            <div class="project-tech">
+              <span class="tech-tag">React</span>
+              <span class="tech-tag">Vite</span>
+              <span class="tech-tag">Tailwind</span>
+            </div>
+            <a href="#" class="project-link">자세히 보기 →</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact Section -->
+  <section id="contact">
+    <div class="contact-container">
+      <h2 class="section-title">Contact</h2>
+      <p class="contact-desc">프로젝트 협업이나 질문이 있으시면 언제든지 연락해주세요!</p>
+      <div class="contact-links">
+        <a href="mailto:example@email.com" class="contact-link">📧</a>
+        <a href="https://github.com" target="_blank" class="contact-link">🐙</a>
+        <a href="https://linkedin.com" target="_blank" class="contact-link">💼</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <p>© 2024 Portfolio. All rights reserved.</p>
+  </footer>
+</body>
+</html>
